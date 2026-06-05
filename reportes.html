@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reportes | Control de Obra</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>🚜</span>
+        <div>
+          <strong>Obra Control</strong>
+          <small>Maquinaria pesada</small>
+        </div>
+      </div>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="registros.html">Registro diario</a>
+        <a href="maquinaria.html">Maquinaria</a>
+        <a class="active" href="reportes.html">Reportes</a>
+      </nav>
+      <button class="btn ghost logout-btn">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Control económico</p>
+          <h1>Reportes de productividad</h1>
+        </div>
+        <div class="user-pill">
+          <span id="roleBadge">Rol</span>
+          <strong id="userName">Usuario</strong>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span>Ingresos acumulados</span>
+          <strong id="repIngresos">S/ 0</strong>
+          <small>Producción x precio contratado</small>
+        </article>
+        <article class="kpi-card">
+          <span>Costos acumulados</span>
+          <strong id="repCostos">S/ 0</strong>
+          <small>Horas pagadas x tarifa</small>
+        </article>
+        <article class="kpi-card">
+          <span>Margen acumulado</span>
+          <strong id="repMargen">S/ 0</strong>
+          <small id="repMargenPct">0%</small>
+        </article>
+        <article class="kpi-card">
+          <span>Horas muertas</span>
+          <strong id="repMuertas">0h</strong>
+          <small>Paradas registradas</small>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Resumen por partida</h2>
+          <span class="tag">Avance físico y económico</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Partida</th>
+                <th>Unidad</th>
+                <th>Total proyecto</th>
+                <th>Ejecutado</th>
+                <th>Avance</th>
+                <th>Ingreso</th>
+              </tr>
+            </thead>
+            <tbody id="partidasReportTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

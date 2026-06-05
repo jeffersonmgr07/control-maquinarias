@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Control de Maquinaria</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>🚜</span>
+        <div>
+          <strong>Obra Control</strong>
+          <small>Maquinaria pesada</small>
+        </div>
+      </div>
+      <nav>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="registros.html">Registro diario</a>
+        <a href="maquinaria.html">Maquinaria</a>
+        <a href="reportes.html">Reportes</a>
+      </nav>
+      <button class="btn ghost logout-btn">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Resumen operativo</p>
+          <h1>Dashboard diario</h1>
+        </div>
+        <div class="user-pill">
+          <span id="roleBadge">Rol</span>
+          <strong id="userName">Usuario</strong>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span>Horas programadas</span>
+          <strong id="kpiProgramadas">0h</strong>
+          <small>Jornada base: 8h por máquina</small>
+        </article>
+        <article class="kpi-card">
+          <span>Horas efectivas</span>
+          <strong id="kpiEfectivas">0h</strong>
+          <small id="kpiUso">0% de utilización</small>
+        </article>
+        <article class="kpi-card">
+          <span>Costo diario</span>
+          <strong id="kpiCosto">S/ 0</strong>
+          <small>Según tarifa por hora</small>
+        </article>
+        <article class="kpi-card">
+          <span>Margen estimado</span>
+          <strong id="kpiMargen">S/ 0</strong>
+          <small id="kpiMargenPct">0% sobre ingresos</small>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Producción por maquinaria</h2>
+            <span class="tag">Hoy</span>
+          </div>
+          <div id="machineCards" class="machine-grid"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Avance por partida</h2>
+            <span class="tag">Acumulado</span>
+          </div>
+          <div id="partidaBars" class="progress-list"></div>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Ranking de rendimiento</h2>
+            <span class="tag">Costo / unidad</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Máquina</th>
+                  <th>Partida</th>
+                  <th>Producción</th>
+                  <th>Costo unidad</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel alert-panel">
+          <div class="panel-header">
+            <h2>Alertas de obra</h2>
+            <span class="tag danger">Atención</span>
+          </div>
+          <div id="alertsList" class="alerts-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

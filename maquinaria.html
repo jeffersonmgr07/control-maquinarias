@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maquinaria | Control de Obra</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>🚜</span>
+        <div>
+          <strong>Obra Control</strong>
+          <small>Maquinaria pesada</small>
+        </div>
+      </div>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="registros.html">Registro diario</a>
+        <a class="active" href="maquinaria.html">Maquinaria</a>
+        <a href="reportes.html">Reportes</a>
+      </nav>
+      <button class="btn ghost logout-btn">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Inventario operativo</p>
+          <h1>Maquinaria y operadores</h1>
+        </div>
+        <div class="user-pill">
+          <span id="roleBadge">Rol</span>
+          <strong id="userName">Usuario</strong>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Flota registrada</h2>
+          <span class="tag">Tarifa por hora</span>
+        </div>
+        <div id="fleetGrid" class="fleet-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro Diario | Control de Maquinaria</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>🚜</span>
+        <div>
+          <strong>Obra Control</strong>
+          <small>Maquinaria pesada</small>
+        </div>
+      </div>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="registros.html">Registro diario</a>
+        <a href="maquinaria.html">Maquinaria</a>
+        <a href="reportes.html">Reportes</a>
+      </nav>
+      <button class="btn ghost logout-btn">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Parte diario</p>
+          <h1>Registro de producción y paradas</h1>
+        </div>
+        <div class="user-pill">
+          <span id="roleBadge">Rol</span>
+          <strong id="userName">Usuario</strong>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Nuevo registro</h2>
+          <span id="permissionTag" class="tag">Permisos</span>
+        </div>
+
+        <form id="dailyForm" class="form-grid">
+          <label>
+            Fecha
+            <input type="date" id="fecha" required />
+          </label>
+
+          <label>
+            Máquina
+            <select id="maquina" required></select>
+          </label>
+
+          <label>
+            Partida
+            <select id="partida" required></select>
+          </label>
+
+          <label>
+            Frente / zona
+            <input type="text" id="frente" placeholder="Ej. Manzana B - Calle 3" required />
+          </label>
+
+          <label>
+            Hora inicio
+            <input type="time" id="inicio" value="08:00" required />
+          </label>
+
+          <label>
+            Hora fin
+            <input type="time" id="fin" value="16:30" required />
+          </label>
+
+          <label>
+            Almuerzo, minutos
+            <input type="number" id="almuerzo" value="30" min="0" />
+          </label>
+
+          <label>
+            Minutos parados
+            <input type="number" id="paradas" value="0" min="0" />
+          </label>
+
+          <label>
+            Motivo de parada
+            <select id="motivo">
+              <option value="">Sin parada</option>
+              <option>Espera de volquete</option>
+              <option>Falta de combustible</option>
+              <option>Mantenimiento</option>
+              <option>Avería</option>
+              <option>Lluvia</option>
+              <option>Frente no liberado</option>
+              <option>Falta de topografía</option>
+              <option>Traslado interno</option>
+            </select>
+          </label>
+
+          <label>
+            Producción ejecutada
+            <input type="number" id="produccion" value="0" min="0" step="0.01" required />
+          </label>
+
+          <label>
+            Observaciones
+            <textarea id="observaciones" placeholder="Detalle del trabajo, condiciones, evidencia pendiente, etc."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Guardar registro</button>
+            <button class="btn" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Registros recientes</h2>
+          <span class="tag">LocalStorage</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Máquina</th>
+                <th>Partida</th>
+                <th>Horas efectivas</th>
+                <th>Producción</th>
+                <th>Costo</th>
+                <th>Paradas</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
